@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- Mengatur encoding karakter agar mendukung karakter khusus -->
+    <meta charset="utf-8">
+    
+    <!-- CSS untuk mengatur tampilan kalkulator -->
+    <style>
+        .kalk {
+            /* Menempatkan kalkulator di tengah dengan margin kiri-kanan 40% */
+            margin: 0 40%;
+        }
+        .kalk .butt {
+            /* Gaya tombol kalkulator */
+            margin: 2px;          /* Jarak antar tombol */
+            width: 48px;          /* Lebar tombol */
+            height: 25px;         /* Tinggi tombol */
+            font-weight: bold;    /* Membuat teks tombol tebal */
+        }
+    </style>
+</head>
+<body>
+    <!-- Formulir utama kalkulator, diberi nama "kal" agar bisa diakses di JavaScript -->
+    <form name="kal" class="kalk">
+        <!-- Tabel digunakan untuk menata tombol kalkulator -->
+        <table border="1" width="230" height="150" style="background: #999;">
+            <!-- Baris layar kalkulator -->
+            <tr>
+                <td height="30" style="background: #000;">
+                    <!-- Input untuk menampilkan angka dan hasil perhitungan -->
+                    <input type="text" name="Input" size="23">
+                    
+                    <!-- Judul kalkulator -->
+                    <span style="color: #ffffff;">&nbsp;<i>KALKULATOR Radixx.store</i></span>
+                    <br>
+                </td>
+            </tr>
+            
+            <!-- Baris tombol-tombol -->
+            <tr>
+                <td>
+                    <!-- Baris 1: Angka 7, 8, 9, operator + -->
+                    <input class="butt" type="button" value="7" onclick="kal.Input.value += '7'">
+                    <input class="butt" type="button" value="8" onclick="kal.Input.value += '8'">
+                    <input class="butt" type="button" value="9" onclick="kal.Input.value += '9'">
+                    <input class="butt" type="button" value="+" onclick="kal.Input.value += '+'">
+                    <br>
+
+                    <!-- Baris 2: Angka 4, 5, 6, operator - -->
+                    <input class="butt" type="button" value="4" onclick="kal.Input.value += '4'">
+                    <input class="butt" type="button" value="5" onclick="kal.Input.value += '5'">
+                    <input class="butt" type="button" value="6" onclick="kal.Input.value += '6'">
+                    <input class="butt" type="button" value="-" onclick="kal.Input.value += '-'">
+                    <br>
+
+                    <!-- Baris 3: Angka 1, 2, 3, operator x (perkalian) -->
+                    <!-- Note: Di JavaScript, operator kali adalah "*" -->
+                    <input class="butt" type="button" value="1" onclick="kal.Input.value += '1'">
+                    <input class="butt" type="button" value="2" onclick="kal.Input.value += '2'">
+                    <input class="butt" type="button" value="3" onclick="kal.Input.value += '3'">
+                    <input class="butt" type="button" value="x" onclick="kal.Input.value += '*'">
+                    <br>
+
+                    <!-- Baris 4: Tombol C (Clear), angka 0, sama dengan, dan pembagian -->
+                    <input class="butt" type="button" value="C" onclick="kal.Input.value = ''">
+                    <input class="butt" type="button" value="0" onclick="kal.Input.value += '0'">
+                    
+                    <!-- Tombol sama dengan (=) untuk menghitung hasil -->
+                    <!-- eval() digunakan untuk menghitung ekspresi dalam input -->
+                    <input class="butt" type="button" value="=" onclick="kal.Input.value = eval(kal.Input.value)">
+                    
+                    <!-- Tombol pembagian -->
+                    <input class="butt" type="button" value="/" onclick="kal.Input.value += '/'">
+                    <br>
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>
